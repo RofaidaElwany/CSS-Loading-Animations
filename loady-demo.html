@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loady – CSS Loading Animations</title>
+  <style>
+    :root{
+      --blue:#2980B9;
+      --gray:#cccccc;
+      --text:#1f2937;
+      --bg:#f9fafb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      background:var(--bg); color:var(--text);
+      display:flex; min-height:100vh; align-items:center; justify-content:center; padding:24px;
+    }
+    .wrap{max-width:1100px; width:100%;}
+    h1{margin:0 0 8px; font-size:28px; letter-spacing:.3px}
+    p.subtitle{margin:0 0 24px; color:#64748b}
+
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px}
+    .card{background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:20px; box-shadow:0 6px 24px rgba(0,0,0,.06)}
+    .label{font-weight:700; margin-bottom:14px}
+    .stage{height:150px; display:flex; align-items:center; justify-content:center; position:relative; background:linear-gradient(#fff,#fff) padding-box, conic-gradient(from 0deg,#0000,#0000) border-box; border-radius:12px; border:1px dashed var(--gray)}
+
+    /* 1) Spinning Circle */
+    .spinner{
+      width:64px; height:64px; border:6px solid var(--gray); border-top-color:var(--blue); border-radius:50%;
+      animation:spin 1s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* 2) Bouncing Dot */
+    .bounce-track{position:relative; width:120px; height:90px}
+    .bounce-track::after{content:""; position:absolute; left:0; right:0; bottom:16px; height:4px; background:var(--gray); border-radius:999px}
+    .dot{width:18px; height:18px; background:var(--blue); border-radius:50%; position:absolute; left:calc(50% - 9px);
+      animation:bounce 900ms cubic-bezier(.5,0,.3,1) infinite;
+      box-shadow:0 0 0 6px #0000, 0 0 0 12px #0000;
+    }
+    @keyframes bounce{
+      0%,100%{transform:translateY(0); box-shadow:0 0 0 6px #0000, 0 4px 0 12px #0000}
+      50%{transform:translateY(-48px);}
+    }
+
+    /* 3) Pulsating Ring */
+    .pulse{position:relative; width:100px; height:100px}
+    .pulse .ring-base{position:absolute; inset:0; border:4px solid var(--gray); border-radius:50%}
+    .pulse .ring-anim{position:absolute; inset:0; border:4px solid var(--blue); border-radius:50%;
+      animation:pulse 1.4s ease-out infinite;
+    }
+    @keyframes pulse{
+      0%{transform:scale(.5); opacity:1}
+      70%{transform:scale(1.25); opacity:.25}
+      100%{transform:scale(1.6); opacity:0}
+    }
+
+    .note{margin-top:22px; font-size:12px; color:#6b7280}
+    code{background:#eef2f7; padding:2px 6px; border-radius:6px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Loady — CSS Loading Animations</h1>
+    <p class="subtitle">A tiny demo featuring three variants with a simple palette: gray <code>#cccccc</code> for backgrounds and blue <code>#2980B9</code> for motion.</p>
+
+    <section class="grid">
+      <article class="card">
+        <div class="label">Spinning Circle</div>
+        <div class="stage">
+          <div class="spinner" aria-label="Loading"></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="label">Bouncing Dot</div>
+        <div class="stage">
+          <div class="bounce-track">
+            <div class="dot" aria-label="Loading"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="label">Pulsating Ring</div>
+        <div class="stage">
+          <div class="pulse" role="img" aria-label="Loading">
+            <div class="ring-base" aria-hidden="true"></div>
+            <div class="ring-anim"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <p class="note">All animations are CSS-only using <code>@keyframes</code>, designed for smooth, infinite transitions.</p>
+  </main>
+</body>
+</html>
